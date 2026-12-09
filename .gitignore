@@ -1,0 +1,24 @@
+# ROOT data and outputs
+*.root
+*.log
+# plot outputs (example plots live in docs/)
+fst_timing_plots/
+plots*/
+out*/
+# STAR build products
+.sl*_gcc*/
+.*_x8664_*/
+*.so
+*.o
+*.d
+*Dict.*
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+fstenv/
+# editors / OS
+.DS_Store
+*~
+*.swp

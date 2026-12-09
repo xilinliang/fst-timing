@@ -1,0 +1,4 @@
+uproot>=5
+awkward>=2
+numpy
+matplotlib
