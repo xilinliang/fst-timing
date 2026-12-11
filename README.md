@@ -36,15 +36,20 @@ Output (`plots/`):
 | `1_max_time_bin.png` | max-ADC time bin for all raw hits, seed strips, clusters; by disk and inner/outer sensor |
 | `2_avg_pulse.png` | average normalized pulse shape of seed strips (1 time bin = 26.65 ns) |
 | `3_ratio_scatter.png` | q(tb0)/q(tb1) vs q(tb2)/q(tb1) for seed strips with q1/err1 > 5 |
-| `4_time_per_apv.png` | charge-weighted mean time bin per geometric APV (0-287) |
+| `4_time_per_apv.png` | charge-weighted mean time per wedge r-strip row (geoId/128; one row spans 4 APV chips) |
 | `5_time_vs_charge.png` | weighted time vs peak charge (time walk) |
-| `6_time_map_geo.png` | mean time per APV as a map: disk x sector x APV-in-wedge (0-3 inner, 4-7 outer), labelled with each wedge's RDO/ARM |
+| `6_time_map_geo.png` | mean time per APV chip (channelId/128) as a map: disk x sector x chip slot in wedge (0-3 inner, 4-7 outer, ordered in phi), labelled with each wedge's RDO/ARM/group |
+| `6b_time_vs_rstrip.png` | time relative to the chip mean vs r-strip (radius) |
 | `7_time_vs_readout.png` | mean time per APV in readout order (RDO/ARM/APV), and per readout group (8 APVs) vs per wedge inner/outer half |
 | `8_early_fraction_map.png` | fraction of hits in the "early" box of the ratio plot, same map as plot 6 |
 | `9_early_vs_readout.png` | early fraction in readout order, and early fraction vs APV mean time |
 | `10_ratio_by_rdo.png` | bin-ratio scatter split by RDO (log colour) |
 | `11_early_hit_properties.png` | charge of early vs other hits; per-event early fraction vs a binomial (independent hits); early fraction vs event order |
-| `apv_timing_table.csv` | one row per APV: geometry, RDO/ARM/APV, counts, mean time, early fraction, fraction peaking in TB0 |
+| `apv_timing_table.csv` | one row per APV chip: RDO/ARM/APV, wedge, sensor, phi slot, counts, mean time, early fraction, fraction peaking in TB0 |
+| `group_timing_table.csv` | one row per readout group (RDO/ARM/APV 0-7 or 8-15 = one wedge): mean time and offset from the median |
+
+An APV chip reads 4 r-strips x 32 phi-strips, so chips are identified by channelId/128; their place in the detector is taken from their hits.
+Unread time bins may be stored as 0 or -999; the script finds the number of read-out bins itself.
 
 Several input files: `python plot_fst_timing.py "dir/*.MuDst.root" plots/` (quote the glob).
 The "early" box is set by `EARLY_R0` / `EARLY_R2` at the top of the script. The script also prints a
